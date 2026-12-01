@@ -26,7 +26,23 @@ Browser automation stopped because Computer Use could not confidently verify the
 
 ## Remaining release checks
 
-Run the local preview and check widths around 390, 768 and 1440 pixels. Exercise the menu, category filters, image viewer, Escape/arrow/Tab handling, focus restoration, both themes and the device's reduced-motion setting. Confirm external contact destinations and the actual host's asset URLs. Record real results before claiming these checks passed.
+### Browser review on 1 December 2026
+
+The local preview was reviewed in Chrome after starting the preview outside the network-restricted development sandbox. The eight source checks and JavaScript syntax check also passed again.
+
+| Check | Observed result |
+| --- | --- |
+| Responsive layout | Screenshots inspected at 390×844, 768×1024 and 1440×900; measured page widths stayed within the viewport. |
+| Gallery filtering | Selecting Paintings changed the live status to three paintings and exposed those three cards. |
+| Viewer navigation | Opening Painting 01 focused Close; ArrowRight advanced the counter to 02 / 10. |
+| Focus containment | Shift+Tab from Close moved to Next; Tab from Next returned to Close. |
+| Escape and restoration | Escape closed the viewer and restored focus to the Painting 01 opener. |
+| Mobile menu | Open/close controls changed correctly; Escape closed the menu and restored focus to Open navigation with aria-expanded=false. |
+| Theme persistence | Switching to light mode changed the control label; the light selection survived a reload. |
+
+No code defect was observed in those interactions, so this update records the review rather than inventing a fix. This is local Chrome verification, not an accessibility certification or proof of a production deployment.
+
+Runtime emulation of reduced motion remains unverified: the Windows Computer Use step needed to reach browser rendering controls stopped because it could not confidently verify the browser URL. The existing motion branches and CSS are source evidence only. External contact links were inspected as destinations; no messages were sent. The actual public host and its asset URLs still need verification if hosting is configured later.
 
 ## Attribution
 
